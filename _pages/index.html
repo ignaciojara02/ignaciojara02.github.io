@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ignacio Jara — SRE Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0a0b0f;
+  --bg2: #0f1117;
+  --bg3: #161820;
+  --border: rgba(99,102,241,0.15);
+  --border2: rgba(99,102,241,0.3);
+  --accent: #6366f1;
+  --accent2: #818cf8;
+  --accent3: #38bdf8;
+  --text: #e2e8f0;
+  --muted: #64748b;
+  --muted2: #94a3b8;
+  --green: #34d399;
+  --mono: 'JetBrains Mono', monospace;
+  --sans: 'Syne', sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+/* grid noise background */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(99,102,241,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(99,102,241,0.03) 1px, transparent 1px);
+  background-size: 48px 48px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* glow orb */
+body::after {
+  content: '';
+  position: fixed;
+  top: -20%;
+  right: -10%;
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(99,102,241,0.08) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ── NAV ── */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 5vw;
+  height: 60px;
+  background: rgba(10,11,15,0.85);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+}
+
+.nav-logo {
+  font-family: var(--mono);
+  font-size: 13px;
+  color: var(--accent2);
+  letter-spacing: 0.02em;
+}
+
+.nav-logo span { color: var(--muted); }
+
+.nav-links {
+  display: flex;
+  gap: 2rem;
+  list-style: none;
+}
+
+.nav-links a {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--muted2);
+  text-decoration: none;
+  letter-spacing: 0.05em;
+  transition: color 0.2s;
+}
+
+.nav-links a:hover { color: var(--accent2); }
+
+.nav-status {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--green);
+}
+
+.dot {
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: var(--green);
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(0.85); }
+}
+
+/* ── LAYOUT ── */
+main { position: relative; z-index: 1; }
+
+section {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0 5vw;
+}
+
+/* ── HERO ── */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-top: 80px;
+  max-width: 900px;
+  margin: 0 auto;
+  padding-left: 5vw;
+  padding-right: 5vw;
+}
+
+.hero-label {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--accent);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: 1.5rem;
+  opacity: 0;
+  animation: fadeUp 0.6s ease forwards 0.2s;
+}
+
+.hero-name {
+  font-size: clamp(3rem, 8vw, 5.5rem);
+  font-weight: 800;
+  line-height: 1.0;
+  letter-spacing: -0.02em;
+  margin-bottom: 1rem;
+  opacity: 0;
+  animation: fadeUp 0.6s ease forwards 0.35s;
+}
+
+.hero-name .first { color: var(--text); }
+.hero-name .last {
+  color: transparent;
+  -webkit-text-stroke: 1px var(--accent2);
+}
+
+.hero-title {
+  font-family: var(--mono);
+  font-size: clamp(14px, 2vw, 17px);
+  color: var(--muted2);
+  margin-bottom: 1.5rem;
+  opacity: 0;
+  animation: fadeUp 0.6s ease forwards 0.5s;
+}
+
+.hero-title .highlight { color: var(--accent3); }
+
+.hero-desc {
+  font-size: 1rem;
+  color: var(--muted2);
+  max-width: 520px;
+  line-height: 1.8;
+  margin-bottom: 2.5rem;
+  opacity: 0;
+  animation: fadeUp 0.6s ease forwards 0.65s;
+}
+
+.hero-cta {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  opacity: 0;
+  animation: fadeUp 0.6s ease forwards 0.8s;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 20px;
+  border-radius: 6px;
+  font-family: var(--mono);
+  font-size: 13px;
+  text-decoration: none;
+  font-weight: 500;
+  transition: all 0.2s;
+  cursor: pointer;
+  border: none;
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: #fff;
+}
+
+.btn-primary:hover {
+  background: var(--accent2);
+  transform: translateY(-1px);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--muted2);
+  border: 1px solid var(--border2);
+}
+
+.btn-ghost:hover {
+  color: var(--text);
+  border-color: var(--accent2);
+  transform: translateY(-1px);
+}
+
+.hero-stack {
+  margin-top: 4rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  opacity: 0;
+  animation: fadeUp 0.6s ease forwards 0.95s;
+}
+
+.stack-label {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--muted);
+  letter-spacing: 0.08em;
+}
+
+.stack-tags {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.tag {
+  font-family: var(--mono);
+  font-size: 11px;
+  padding: 3px 10px;
+  border-radius: 4px;
+  border: 1px solid var(--border2);
+  color: var(--accent2);
+  background: rgba(99,102,241,0.06);
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── SECTION HEADER ── */
+.section-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 2.5rem;
+  padding-top: 6rem;
+}
+
+.section-num {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--accent);
+  letter-spacing: 0.1em;
+}
+
+.section-title {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.section-line {
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
+/* ── EXPERIENCE ── */
+.exp-item {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 2rem;
+  padding: 2rem 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.exp-item:last-child { border-bottom: none; }
+
+.exp-meta { padding-top: 3px; }
+
+.exp-period {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--muted);
+  letter-spacing: 0.06em;
+  margin-bottom: 6px;
+}
+
+.exp-company {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--accent2);
+  margin-bottom: 4px;
+}
+
+.exp-loc {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.exp-role {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 0.75rem;
+}
+
+.exp-desc {
+  font-size: 0.9rem;
+  color: var(--muted2);
+  line-height: 1.8;
+  margin-bottom: 1rem;
+}
+
+.exp-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+/* ── PROJECTS ── */
+.projects-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  padding-bottom: 2rem;
+}
+
+.proj-card {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1.5rem;
+  text-decoration: none;
+  color: inherit;
+  transition: border-color 0.2s, transform 0.2s;
+  position: relative;
+  overflow: hidden;
+}
+
+.proj-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--accent), var(--accent3));
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.proj-card:hover {
+  border-color: var(--border2);
+  transform: translateY(-2px);
+}
+
+.proj-card:hover::before { opacity: 1; }
+
+.proj-card.wip {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.proj-card.wip:hover { transform: none; }
+
+.proj-num {
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--accent);
+  letter-spacing: 0.1em;
+  margin-bottom: 0.75rem;
+}
+
+.proj-name {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 0.5rem;
+}
+
+.proj-desc {
+  font-size: 0.85rem;
+  color: var(--muted2);
+  line-height: 1.7;
+  margin-bottom: 1rem;
+}
+
+.proj-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.proj-tags {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.proj-tag {
+  font-family: var(--mono);
+  font-size: 10px;
+  padding: 2px 7px;
+  border-radius: 3px;
+  background: rgba(99,102,241,0.08);
+  color: var(--accent2);
+  border: 1px solid var(--border);
+}
+
+.proj-link {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--accent3);
+}
+
+.wip-badge {
+  font-family: var(--mono);
+  font-size: 10px;
+  padding: 2px 8px;
+  border-radius: 3px;
+  background: rgba(99,102,241,0.08);
+  color: var(--muted);
+  border: 1px solid var(--border);
+}
+
+/* ── SKILLS ── */
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  padding-bottom: 2rem;
+}
+
+.skill-group {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 1.25rem;
+}
+
+.skill-group-title {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--accent);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 0.75rem;
+}
+
+.skill-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.skill-list li {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--muted2);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.skill-list li::before {
+  content: '▸';
+  color: var(--accent);
+  font-size: 10px;
+}
+
+/* ── CERTS ── */
+.certs-row {
+  display: flex;
+  gap: 12px;
+  padding-bottom: 6rem;
+  flex-wrap: wrap;
+}
+
+.cert-card {
+  flex: 1;
+  min-width: 160px;
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.cert-name {
+  font-family: var(--mono);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--accent2);
+}
+
+.cert-full {
+  font-size: 12px;
+  color: var(--muted2);
+}
+
+.cert-status {
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--muted);
+  margin-top: 4px;
+}
+
+.cert-status.pursuing { color: var(--accent3); }
+
+/* ── CONTACT ── */
+.contact-section {
+  border-top: 1px solid var(--border);
+  padding: 4rem 5vw;
+  max-width: 900px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 2rem;
+}
+
+.contact-left h2 {
+  font-size: 1.8rem;
+  font-weight: 800;
+  margin-bottom: 0.5rem;
+}
+
+.contact-left p {
+  font-size: 0.9rem;
+  color: var(--muted2);
+}
+
+.contact-links {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+/* ── FOOTER ── */
+footer {
+  text-align: center;
+  padding: 1.5rem;
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--muted);
+  border-top: 1px solid var(--border);
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 640px) {
+  .exp-item { grid-template-columns: 1fr; gap: 0.5rem; }
+  .projects-grid { grid-template-columns: 1fr; }
+  .skills-grid { grid-template-columns: 1fr 1fr; }
+  .nav-links { display: none; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo"><span>~/</span>ignacio-jara</div>
+  <ul class="nav-links">
+    <li><a href="#experience">experiencia</a></li>
+    <li><a href="#projects">proyectos</a></li>
+    <li><a href="#skills">skills</a></li>
+    <li><a href="#contact">contacto</a></li>
+  </ul>
+  <div class="nav-status">
+    <div class="dot"></div>
+    open to work
+  </div>
+</nav>
+
+<main>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-label">// site reliability engineer</div>
+  <h1 class="hero-name">
+    <span class="first">Ignacio</span><br>
+    <span class="last">Jara</span>
+  </h1>
+  <div class="hero-title">
+    SRE @ <span class="highlight">Huawei Cloud</span> &nbsp;·&nbsp; Buenos Aires, AR
+  </div>
+  <p class="hero-desc">
+    Construyo y opero infraestructura que no se cae. Especialista en Kubernetes, Terraform y observabilidad. En transición activa hacia roles SRE senior en el mercado global.
+  </p>
+  <div class="hero-cta">
+    <a href="#projects" class="btn btn-primary">Ver proyectos</a>
+    <a href="https://www.linkedin.com/in/ignacio-nicolas-jara-balcazar" target="_blank" class="btn btn-ghost">LinkedIn ↗</a>
+    <a href="https://github.com/ignaciojara02" target="_blank" class="btn btn-ghost">GitHub ↗</a>
+  </div>
+  <div class="hero-stack">
+    <span class="stack-label">stack //</span>
+    <div class="stack-tags">
+      <span class="tag">Kubernetes</span>
+      <span class="tag">Terraform</span>
+      <span class="tag">Azure</span>
+      <span class="tag">Prometheus</span>
+      <span class="tag">Grafana</span>
+      <span class="tag">Linux</span>
+      <span class="tag">Python</span>
+    </div>
+  </div>
+</div>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-header">
+    <span class="section-num">01</span>
+    <h2 class="section-title">Experiencia</h2>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="exp-item">
+    <div class="exp-meta">
+      <div class="exp-period">2023 — PRESENTE</div>
+      <div class="exp-company">Huawei Cloud</div>
+      <div class="exp-loc">Buenos Aires, AR</div>
+    </div>
+    <div class="exp-content">
+      <div class="exp-role">Site Reliability Engineer</div>
+      <p class="exp-desc">
+        Operación y mantenimiento de plataforma cloud interna. Administración de clústeres Kubernetes, gestión de infraestructura como código con Terraform, y monitoreo con stack Prometheus/Grafana/ELK. Soporte de redes y sistemas Linux en entornos de alta disponibilidad.
+      </p>
+      <div class="exp-tags">
+        <span class="tag">Kubernetes</span>
+        <span class="tag">Terraform</span>
+        <span class="tag">Prometheus</span>
+        <span class="tag">Grafana</span>
+        <span class="tag">ELK Stack</span>
+        <span class="tag">Linux</span>
+        <span class="tag">Redes</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-header">
+    <span class="section-num">02</span>
+    <h2 class="section-title">Proyectos</h2>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="projects-grid">
+
+    <a href="https://github.com/ignaciojara02" class="proj-card wip">
+      <div class="proj-num">// 001</div>
+      <div class="proj-name">AKS + Terraform modular</div>
+      <p class="proj-desc">Cluster AKS en Azure con módulos reutilizables para red, nodos y RBAC. Remote state en Azure Blob Storage. Separación system/user node pools.</p>
+      <div class="proj-footer">
+        <div class="proj-tags">
+          <span class="proj-tag">Terraform</span>
+          <span class="proj-tag">AKS</span>
+          <span class="proj-tag">Azure</span>
+        </div>
+        <span class="wip-badge">en progreso</span>
+      </div>
+    </a>
+
+    <a href="https://github.com/ignaciojara02" class="proj-card wip">
+      <div class="proj-num">// 002</div>
+      <div class="proj-name">Stack de observabilidad completo</div>
+      <p class="proj-desc">Prometheus + Grafana + Alertmanager en K8s vía Helm. Golden signals, SLIs/SLOs definidos y runbooks documentados.</p>
+      <div class="proj-footer">
+        <div class="proj-tags">
+          <span class="proj-tag">Prometheus</span>
+          <span class="proj-tag">Grafana</span>
+          <span class="proj-tag">Helm</span>
+        </div>
+        <span class="wip-badge">en progreso</span>
+      </div>
+    </a>
+
+    <a href="https://github.com/ignaciojara02" class="proj-card wip">
+      <div class="proj-num">// 003</div>
+      <div class="proj-name">CI/CD con rollback automático</div>
+      <p class="proj-desc">GitHub Actions con pipeline lint → build → push ACR → deploy AKS. Blue/green deployment con rollback automático basado en health checks.</p>
+      <div class="proj-footer">
+        <div class="proj-tags">
+          <span class="proj-tag">GitHub Actions</span>
+          <span class="proj-tag">Helm</span>
+          <span class="proj-tag">ACR</span>
+        </div>
+        <span class="wip-badge">próximo</span>
+      </div>
+    </a>
+
+    <a href="https://github.com/ignaciojara02" class="proj-card wip">
+      <div class="proj-num">// 004</div>
+      <div class="proj-name">Chaos Engineering lab</div>
+      <p class="proj-desc">LitmusChaos en AKS para inyección de fallos controlados. Métricas de impacto en SLOs y post-mortems blameless documentados.</p>
+      <div class="proj-footer">
+        <div class="proj-tags">
+          <span class="proj-tag">LitmusChaos</span>
+          <span class="proj-tag">SLOs</span>
+          <span class="proj-tag">K8s</span>
+        </div>
+        <span class="wip-badge">próximo</span>
+      </div>
+    </a>
+
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-header">
+    <span class="section-num">03</span>
+    <h2 class="section-title">Skills</h2>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="skills-grid">
+    <div class="skill-group">
+      <div class="skill-group-title">Infraestructura</div>
+      <ul class="skill-list">
+        <li>Terraform / IaC</li>
+        <li>Kubernetes (AKS)</li>
+        <li>Helm</li>
+        <li>Azure Cloud</li>
+        <li>Docker</li>
+      </ul>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-title">Observabilidad</div>
+      <ul class="skill-list">
+        <li>Prometheus</li>
+        <li>Grafana</li>
+        <li>Alertmanager</li>
+        <li>ELK Stack</li>
+        <li>SLI / SLO / SLA</li>
+      </ul>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-title">Sistemas</div>
+      <ul class="skill-list">
+        <li>Linux (RHEL / Ubuntu)</li>
+        <li>Redes TCP/IP</li>
+        <li>Bash scripting</li>
+        <li>Python</li>
+        <li>Git / GitHub</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="section-header" style="padding-top: 2rem;">
+    <span class="section-num">—</span>
+    <h3 style="font-size:1rem; font-weight:600; color:var(--muted2);">Certificaciones</h3>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="certs-row">
+    <div class="cert-card">
+      <div class="cert-name">AZ-900</div>
+      <div class="cert-full">Azure Fundamentals</div>
+      <div class="cert-status pursuing">en curso</div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-name">AZ-104</div>
+      <div class="cert-full">Azure Administrator</div>
+      <div class="cert-status pursuing">planificada</div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-name">CKA</div>
+      <div class="cert-full">Certified Kubernetes Administrator</div>
+      <div class="cert-status pursuing">planificada</div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- CONTACT -->
+<div class="contact-section" id="contact">
+  <div class="contact-left">
+    <h2>Hablemos.</h2>
+    <p>Abierto a roles SRE senior en equipos que construyen cosas reales.</p>
+  </div>
+  <div class="contact-links">
+    <a href="mailto:nachojara2008@hotmail.com" class="btn btn-primary">Email ↗</a>
+    <a href="https://www.linkedin.com/in/ignacio-nicolas-jara-balcazar" target="_blank" class="btn btn-ghost">LinkedIn ↗</a>
+    <a href="https://github.com/ignaciojara02" target="_blank" class="btn btn-ghost">GitHub ↗</a>
+  </div>
+</div>
+
+<footer>
+  <span>ignaciojara02.github.io &nbsp;·&nbsp; built with intention, not templates</span>
+</footer>
+
+</body>
+</html>
